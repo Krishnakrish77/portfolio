@@ -1,0 +1,152 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/newsreader';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import NeuralBackdrop from '../components/NeuralBackdrop.astro';
+import { profile, seo } from '../data/site';
+import { absoluteUrl, url } from '../utils/url';
+import { serializeJsonLd } from '../utils/jsonld';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'profile' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title = seo.title,
+  description = seo.description,
+  image = '/og-cover.png',
+  imageAlt = 'Sarukrishna Ayyamperumal - AI engineering, quality, and integration.',
+  type = 'profile',
+  noindex = false,
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://krishnakrish77.github.io');
+const canonical = new URL(Astro.url.pathname, site).toString();
+const imageUrl = absoluteUrl(image, site);
+const homeUrl = absoluteUrl('/', site);
+const personId = `${homeUrl}#person`;
+
+const person = {
+  '@type': 'Person',
+  '@id': personId,
+  name: profile.name,
+  url: homeUrl,
+  image: imageUrl,
+  jobTitle: profile.role,
+  description: profile.bio,
+  email: `mailto:${profile.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Chennai',
+    addressRegion: 'Tamil Nadu',
+    addressCountry: 'IN',
+  },
+  worksFor: { '@type': 'Organization', name: 'Workato' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'BITS Pilani' },
+    { '@type': 'CollegeOrUniversity', name: 'College of Engineering, Guindy' },
+  ],
+  knowsAbout: [
+    'Artificial Intelligence',
+    'Machine Learning',
+    'Test Automation',
+    'Software Quality Assurance',
+    'Enterprise Integration',
+    'LLM APIs',
+    'Model Context Protocol',
+  ],
+  sameAs: [profile.linkedin, profile.github, profile.blog],
+};
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person,
+    {
+      '@type': 'ProfilePage',
+      url: canonical,
+      name: title,
+      description,
+      mainEntity: { '@id': personId },
+      isPartOf: {
+        '@type': 'WebSite',
+        name: `${profile.name} - Portfolio`,
+        url: homeUrl,
+      },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      (() => {
+        document.documentElement.classList.add('js');
+        try {
+          const stored = localStorage.getItem('theme');
+          const theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f1f5fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#050b17" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={`${profile.name} - Portfolio`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="profile:first_name" content="Sarukrishna" />
+    <meta property="profile:last_name" content="Ayyamperumal" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="manifest" href={url('/site.webmanifest')} />
+
+    <script is:inline type="application/ld+json" set:html={serializeJsonLd(graph)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <NeuralBackdrop />
+    <Header />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

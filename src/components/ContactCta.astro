@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/site';
+---
+
+<section class="section contact-section" id="contact" aria-labelledby="contact-title">
+  <div class="shell">
+    <div class="contact-panel">
+      <div class="contact-copy">
+        <p class="kicker kicker-dark">Contact</p>
+        <h2 id="contact-title">Let's build something <em>that holds up.</em></h2>
+        <p>
+          I'm open to AI engineering roles where models, automation, and integration actually have to
+          work in production.
+        </p>
+        <div class="contact-actions">
+          <a class="button button-accent" href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={18} />
+            {profile.email}
+          </a>
+          <a class="button button-ghost-light" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+            <Icon name="linkedin" size={16} />
+            LinkedIn
+            <Icon name="arrow-up-right" size={14} />
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-side">
+        <a class="contact-card-link" href={profile.github} target="_blank" rel="noopener noreferrer">
+          <span class="contact-card-icon"><Icon name="github" size={18} /></span>
+          <span class="contact-card-text">
+            <strong>GitHub</strong>
+            <small>@Krishnakrish77</small>
+          </span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+        <a class="contact-card-link" href={profile.blog} target="_blank" rel="noopener noreferrer">
+          <span class="contact-card-icon"><Icon name="globe" size={18} /></span>
+          <span class="contact-card-text">
+            <strong>The Voice of SK</strong>
+            <small>Blog &amp; experiments</small>
+          </span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+        <p class="contact-location">
+          <Icon name="location" size={16} />
+          {profile.location}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

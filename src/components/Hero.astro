@@ -1,0 +1,265 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/site';
+import { url } from '../utils/url';
+
+const layerCounts = [5, 6, 7, 7, 6, 5];
+const layerXs = [95, 185, 275, 365, 455, 545];
+const svgNodes = layerCounts.flatMap((count, layer) =>
+  Array.from({ length: count }, (_, index) => {
+    const angle = (index / count) * Math.PI * 2 + layer * 0.4;
+    return {
+      x: Number((layerXs[layer] + Math.cos(angle) * 17).toFixed(1)),
+      y: Number((225 + Math.sin(angle) * 78).toFixed(1)),
+      layer,
+      r: layer === 0 || layer === layerCounts.length - 1 ? 4.2 : 3.5,
+    };
+  }),
+);
+const nodesByLayer = layerCounts.map((_, layer) => svgNodes.filter((node) => node.layer === layer));
+const svgEdges = nodesByLayer.flatMap((from, layer) => {
+  const to = nodesByLayer[layer + 1] ?? [];
+  return from.flatMap((a, index) => {
+    const nearest = [...to]
+      .sort((p, q) => Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(q.x - a.x, q.y - a.y))
+      .slice(0, index % 3 === 0 ? 2 : 1);
+    return nearest.map((b) => ({
+      x1: a.x,
+      y1: a.y,
+      x2: b.x,
+      y2: b.y,
+    }));
+  });
+});
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell">
+    <div class="hero-panel">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{profile.availability}</span>
+          <span class="hero-sep" aria-hidden="true">·</span>
+          <span class="hero-location">Chennai - Remote, India</span>
+        </p>
+
+        <h1 id="hero-title">
+          <span class="hero-name">Sarukrishna Ayyamperumal</span>
+          <span class="hero-headline">I test AI systems, and I <em>build them too.</em></span>
+        </h1>
+
+        <p class="hero-role">
+          Software Development Engineer in Test at Workato · M.Tech AI &amp; ML, BITS&nbsp;Pilani
+        </p>
+
+        <p class="hero-lead">{profile.heroSummary}</p>
+
+        <div class="hero-actions">
+          <a class="button button-accent" href={url('/work/')}>
+            See selected work
+            <Icon name="arrow-right" size={17} />
+          </a>
+          <a class="button button-ghost-light" href={`mailto:${profile.email}`}>
+            Email me
+            <Icon name="mail" size={17} />
+          </a>
+        </div>
+
+        <ul class="hero-links" aria-label="Profiles">
+          <li>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              <Icon name="linkedin" size={15} />
+              LinkedIn
+              <Icon name="arrow-up-right" size={13} />
+            </a>
+          </li>
+          <li>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={15} />
+              GitHub
+              <Icon name="arrow-up-right" size={13} />
+            </a>
+          </li>
+          <li>
+            <a href={profile.blog} target="_blank" rel="noopener noreferrer">
+              <Icon name="globe" size={15} />
+              Blog
+              <Icon name="arrow-up-right" size={13} />
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" data-hero-network>
+        <svg class="hero-fallback" viewBox="0 0 640 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="hero-node-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" class="hero-stop-glow-0"></stop>
+              <stop offset="45%" class="hero-stop-glow-1"></stop>
+              <stop offset="100%" class="hero-stop-glow-2"></stop>
+            </radialGradient>
+            <linearGradient id="hero-edge-fade" x1="0" x2="1">
+              <stop offset="0%" class="hero-stop-edge-0"></stop>
+              <stop offset="50%" class="hero-stop-edge-1"></stop>
+              <stop offset="100%" class="hero-stop-edge-2"></stop>
+            </linearGradient>
+          </defs>
+          <g fill="none">
+            {layerXs.map((x) => <ellipse class="hero-ring" cx={x} cy="225" rx="17" ry="78"></ellipse>)}
+          </g>
+          <g fill="none" stroke="url(#hero-edge-fade)" stroke-width="1">
+            {svgEdges.map((edge) => (
+              <line x1={edge.x1} y1={edge.y1} x2={edge.x2} y2={edge.y2}></line>
+            ))}
+          </g>
+          {svgNodes.map((node) => (
+            <g>
+              <circle cx={node.x} cy={node.y} r={node.r * 2.8} fill="url(#hero-node-glow)"></circle>
+              <circle
+                class:list={['hero-core', { 'is-warm': node.layer === 5 }]}
+                cx={node.x}
+                cy={node.y}
+                r={node.r * 0.62}
+              ></circle>
+            </g>
+          ))}
+        </svg>
+
+        <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+
+        <figure class="hero-map" aria-labelledby="hero-map-caption">
+          <figcaption id="hero-map-caption" class="visually-hidden">
+            The pieces of an AI system and how they connect. Prompts become tokens, tokens become
+            embeddings, and RAG adds chunks to the context window. Attention and transformer layers
+            process that context, inference generates the next token, and agents can call tools in a loop.
+          </figcaption>
+
+          <div class="map-stage">
+            <p class="map-stage-title"><span aria-hidden="true">01</span> Context</p>
+            <ol class="map-nodes">
+              <li class="map-node">
+                <span class="map-node-term">Prompt</span>
+                <span class="map-node-sub">question or task</span>
+              </li>
+              <li class="map-node">
+                <span class="map-node-term">Tokens</span>
+                <span class="map-node-sub">text split into pieces</span>
+              </li>
+              <li class="map-node">
+                <span class="map-node-term">Embeddings</span>
+                <span class="map-node-sub">vectors of meaning</span>
+              </li>
+            </ol>
+            <div class="map-branch">
+              <p class="map-branch-label">RAG adds chunks</p>
+              <ol class="map-nodes map-nodes-rag">
+                <li class="map-node map-node-secondary">
+                  <span class="map-node-term">RAG retrieval</span>
+                  <span class="map-node-sub">search external sources</span>
+                </li>
+                <li class="map-node map-node-context">
+                  <span class="map-node-term">Context window</span>
+                  <span class="map-node-sub">what the model sees</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <span class="map-stage-arrow" aria-hidden="true"></span>
+
+          <div class="map-stage">
+            <p class="map-stage-title"><span aria-hidden="true">02</span> Model</p>
+            <ol class="map-nodes">
+              <li class="map-node">
+                <span class="map-node-term">Attention</span>
+                <span class="map-node-sub">weighs token relationships</span>
+              </li>
+              <li class="map-node">
+                <span class="map-node-term">Transformers</span>
+                <span class="map-node-sub">attention + feed-forward layers</span>
+              </li>
+            </ol>
+          </div>
+
+          <span class="map-stage-arrow" aria-hidden="true"></span>
+
+          <div class="map-stage">
+            <p class="map-stage-title"><span aria-hidden="true">03</span> Action</p>
+            <ol class="map-nodes">
+              <li class="map-node">
+                <span class="map-node-term">Inference</span>
+                <span class="map-node-sub">generates the next token</span>
+              </li>
+              <li class="map-node">
+                <span class="map-node-term">Agents</span>
+                <span class="map-node-sub">plan, call tools, observe</span>
+              </li>
+              <li class="map-node map-node-secondary">
+                <span class="map-node-term">Tools</span>
+                <span class="map-node-sub">search, code, APIs</span>
+              </li>
+            </ol>
+          </div>
+        </figure>
+
+        <div class="lab-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          AI systems map
+        </div>
+
+        <div class="lab-caption">
+          <span>Connect → Automate → Validate</span>
+          <small>Context, model, and action</small>
+        </div>
+
+        <button
+          class="motion-toggle"
+          type="button"
+          data-motion-toggle
+          aria-pressed="false"
+          aria-label="Pause motion"
+          title="Pause motion"
+          hidden
+        >
+          <span class="motion-icon motion-icon-pause"><Icon name="pause" size={16} /></span>
+          <span class="motion-icon motion-icon-play"><Icon name="play" size={16} /></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const idleWindow = window as Window & {
+    requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+  };
+
+  const boot = async () => {
+    const container = document.querySelector<HTMLElement>('[data-hero-network]');
+    if (!container || container.dataset.booted === '1') return;
+    container.dataset.booted = '1';
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (reduceMotion.matches || connection?.saveData) return;
+
+    try {
+      const { mountHeroNetwork } = await import('../scripts/hero-network');
+      mountHeroNetwork(container);
+    } catch (error) {
+      console.warn('Hero visual unavailable; keeping the static fallback.', error);
+    }
+  };
+
+  const scheduleBoot = () => {
+    if (idleWindow.requestIdleCallback) {
+      idleWindow.requestIdleCallback(() => void boot(), { timeout: 1800 });
+    } else {
+      window.setTimeout(() => void boot(), 350);
+    }
+  };
+
+  if (document.readyState === 'complete') scheduleBoot();
+  else window.addEventListener('load', scheduleBoot, { once: true });
+</script>

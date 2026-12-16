@@ -1,0 +1,132 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/site';
+import { isActivePath, url } from '../utils/url';
+
+const pathname = Astro.url.pathname;
+const navItems = [
+  { label: 'Work', href: '/work/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Contact', href: '/#contact' },
+];
+---
+
+<header class="site-header" data-site-header>
+  <div class="shell header-inner">
+    <a class="brand" href={url('/')} aria-label={`${profile.name} - home`}>
+      <span class="brand-mark" aria-hidden="true">
+        <img
+          src={url(profile.avatar.src)}
+          width={profile.avatar.width}
+          height={profile.avatar.height}
+          alt=""
+          decoding="async"
+        />
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">{profile.name}</span>
+        <span class="brand-role">AI Engineering · SDET</span>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          {
+            navItems.map((item) => {
+              const active = !item.href.includes('#') && isActivePath(pathname, item.href);
+              return (
+                <li>
+                  <a
+                    class:list={['nav-link', { 'is-active': active }]}
+                    href={url(item.href)}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+        <span class="theme-icon theme-icon-sun"><Icon name="sun" size={18} /></span>
+        <span class="theme-icon theme-icon-moon"><Icon name="moon" size={18} /></span>
+      </button>
+
+      <button
+        class="icon-button menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open menu"
+      >
+        <span class="menu-icon menu-icon-open"><Icon name="menu" size={20} /></span>
+        <span class="menu-icon menu-icon-close"><Icon name="close" size={20} /></span>
+      </button>
+    </div>
+ 	</div>
+</header>
+
+<div class="nav-scrim" data-menu-scrim aria-hidden="true"></div>
+
+<script>
+  const root = document.documentElement;
+  const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  const syncThemeLabel = () => {
+    const isDark = root.dataset.theme === 'dark';
+    themeToggle?.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeToggle?.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+  syncThemeLabel();
+
+  themeToggle?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Theme still applies for this page when storage is unavailable.
+    }
+    syncThemeLabel();
+  });
+
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const scrim = document.querySelector<HTMLElement>('[data-menu-scrim]');
+  const nav = document.getElementById('primary-nav');
+
+  const setMenuOpen = (open: boolean) => {
+    if (!header || !menuToggle) return;
+    header.classList.toggle('menu-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+
+  menuToggle?.addEventListener('click', () => {
+    setMenuOpen(!header?.classList.contains('menu-open'));
+  });
+
+  scrim?.addEventListener('click', () => setMenuOpen(false));
+
+  nav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header?.classList.contains('menu-open')) {
+      setMenuOpen(false);
+      menuToggle?.focus();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 860) setMenuOpen(false);
+  });
+</script>

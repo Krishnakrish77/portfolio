@@ -1,0 +1,28 @@
+{
+  "name": "saru-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio of Sarukrishna Ayyamperumal - AI engineering, agentic quality, and integration systems.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "check": "astro check",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/instrument-sans": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "astro": "7.5.2",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.2"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

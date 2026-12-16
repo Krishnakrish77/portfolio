@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow-aqua" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4c9aff" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#4c9aff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffc56e" stop-opacity="0.13" />
+      <stop offset="100%" stop-color="#ffc56e" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="node-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d6ebff" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#4c9aff" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#4c9aff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="edge-fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7cc4ff" stop-opacity="0.05" />
+      <stop offset="55%" stop-color="#7cc4ff" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#a5b4fc" stop-opacity="0.4" />
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#050b17" />
+  <rect width="1200" height="630" fill="url(#grid)" />
+  <circle cx="1030" cy="110" r="380" fill="url(#glow-aqua)" />
+  <circle cx="90" cy="640" r="360" fill="url(#glow-amber)" />
+
+  <!-- Deterministic neural mesh motif -->
+  <g fill="none" stroke="#7cc4ff" stroke-opacity="0.16">
+    <ellipse cx="860" cy="315" rx="24" ry="128" />
+    <ellipse cx="945" cy="315" rx="24" ry="128" />
+    <ellipse cx="1030" cy="315" rx="24" ry="128" />
+    <ellipse cx="1115" cy="315" rx="24" ry="128" />
+    <ellipse cx="1200" cy="315" rx="24" ry="128" />
+  </g>
+  <g fill="none" stroke="url(#edge-fade)" stroke-width="1.1">
+    <path d="M860 187 945 232 1030 187 1115 252 1200 211" />
+    <path d="M836 282 945 315 1030 282 1115 345 1200 305" />
+    <path d="M860 443 945 398 1030 443 1115 378 1200 419" />
+    <path d="M884 255 969 187 1054 255 1139 232" />
+    <path d="M884 375 969 443 1054 375 1139 398" />
+  </g>
+  <g>
+    <circle cx="860" cy="187" r="18" fill="url(#node-glow)" />
+    <circle cx="945" cy="232" r="16" fill="url(#node-glow)" />
+    <circle cx="1030" cy="187" r="18" fill="url(#node-glow)" />
+    <circle cx="1115" cy="252" r="16" fill="url(#node-glow)" />
+    <circle cx="945" cy="315" r="18" fill="url(#node-glow)" />
+    <circle cx="1030" cy="282" r="16" fill="url(#node-glow)" />
+    <circle cx="1115" cy="345" r="16" fill="url(#node-glow)" />
+    <circle cx="860" cy="443" r="18" fill="url(#node-glow)" />
+    <circle cx="945" cy="398" r="16" fill="url(#node-glow)" />
+    <circle cx="1030" cy="443" r="18" fill="url(#node-glow)" />
+    <circle cx="1115" cy="378" r="16" fill="url(#node-glow)" />
+  </g>
+  <g fill="#bfe3ff">
+    <circle cx="860" cy="187" r="3.2" />
+    <circle cx="945" cy="232" r="2.8" />
+    <circle cx="1030" cy="187" r="3.2" />
+    <circle cx="1115" cy="252" r="2.8" />
+    <circle cx="945" cy="315" r="3.2" />
+    <circle cx="1030" cy="282" r="2.8" />
+    <circle cx="1115" cy="345" r="2.8" />
+    <circle cx="860" cy="443" r="3.2" />
+    <circle cx="945" cy="398" r="2.8" />
+    <circle cx="1030" cy="443" r="3.2" />
+    <circle cx="1115" cy="378" r="2.8" />
+  </g>
+  <g fill="#ffc56e">
+    <circle cx="1115" cy="252" r="2" />
+    <circle cx="1115" cy="378" r="2" />
+  </g>
+
+  <!-- Copy -->
+  <circle cx="90" cy="116" r="5" fill="#7cc4ff" />
+  <text x="108" y="122" fill="#7cc4ff" font-family="Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" letter-spacing="3.2">SARUKRISHNA AYYAMPERUMAL</text>
+
+  <text x="84" y="236" fill="#eef6ff" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2.2">I build and verify</text>
+  <text x="84" y="330" fill="#9ed4ff" font-family="Georgia, Times New Roman, serif" font-size="76" font-style="italic" font-weight="400" letter-spacing="-1.5">intelligent systems.</text>
+
+  <rect x="86" y="374" width="66" height="3" rx="1.5" fill="#7cc4ff" />
+
+  <text x="86" y="426" fill="#a7bcd8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23">Software Development Engineer in Test at Workato</text>
+  <text x="86" y="462" fill="#a7bcd8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23">M.Tech AI &amp; Machine Learning, BITS Pilani</text>
+
+  <text x="86" y="566" fill="#7cc4ff" font-family="Menlo, Monaco, Consolas, monospace" font-size="14" letter-spacing="2.2">AI ENGINEERING · AGENTIC QUALITY · INTEGRATION</text>
+  <text x="1116" y="566" fill="#a7bcd8" font-family="Menlo, Monaco, Consolas, monospace" font-size="14" letter-spacing="1" text-anchor="end">krishnakrish77.github.io/portfolio</text>
+</svg>

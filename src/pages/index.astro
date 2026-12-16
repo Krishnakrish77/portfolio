@@ -1,0 +1,263 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import WorkflowLoop from '../components/WorkflowLoop.astro';
+import SkillField from '../components/SkillField.astro';
+import ContactCta from '../components/ContactCta.astro';
+import AiMlMark from '../components/AiMlMark.astro';
+import Icon from '../components/Icon.astro';
+import {
+  articles,
+  blogTechUrl,
+  caseStudies,
+  certifications,
+  education,
+  experience,
+  proofPoints,
+  recognition,
+} from '../data/site';
+import { url } from '../utils/url';
+---
+
+<BaseLayout>
+  <Hero />
+
+  <section class="proof-section" aria-label="At a glance">
+    <div class="shell">
+      <ul class="proof-grid">
+        {
+          proofPoints.map((point) => (
+            <li class="proof-item">
+              <span class="proof-value">{point.value}</span>
+              <span class="proof-label">{point.label}</span>
+              <span class="proof-detail">{point.detail}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="shell">
+      <SectionHeading
+        id="work-title"
+        kicker="01 / Selected work"
+        title="What I've worked on."
+        intro="I've spent the last few years on three things: testing agentic systems at Workato, connecting enterprise tools at Esko, and learning AI by building with it."
+      />
+
+      <div class="work-grid">
+        {
+          caseStudies.map((study) => (
+            <article class="work-card">
+              <div class="work-card-top">
+                <span class="work-index">{study.index}</span>
+                <span class="work-brand">
+                  <span class="work-logo logo-tile" aria-hidden="true">
+                    {study.logo ? (
+                      <img
+                        src={url(study.logo.src)}
+                        width={study.logo.width}
+                        height={study.logo.height}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <AiMlMark />
+                    )}
+                  </span>
+                  <span class="visually-hidden">{study.company}</span>
+                </span>
+              </div>
+              <p class="work-label">{study.label}</p>
+              <h3>
+                <a href={url(`/work/#${study.id}`)}>{study.title}</a>
+              </h3>
+              <p class="work-summary">{study.summary}</p>
+              <p class="work-outcome">
+                <Icon name="shield" size={15} />
+                <span>{study.outcome}</span>
+              </p>
+              <ul class="tag-list" aria-label="Focus areas">
+                {study.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+              <a class="text-link work-link" href={url(`/work/#${study.id}`)}>
+                Read the case study
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight" id="approach" aria-labelledby="approach-title">
+    <div class="shell">
+      <WorkflowLoop />
+    </div>
+  </section>
+
+  <SkillField />
+
+  <section class="section experience-section" id="experience" aria-labelledby="experience-title">
+    <div class="shell">
+      <SectionHeading
+        id="experience-title"
+        kicker="03 / Experience"
+        title="Where I've worked."
+        intro="Five years so far, mostly in quality engineering and integration platforms, with some product ownership and AI-assisted delivery along the way."
+      />
+
+      <div class="experience-list">
+        {
+          experience.map((job) => (
+            <article class="experience-item">
+              <div class="experience-body">
+                <div class="experience-head">
+                  <div class="experience-identity">
+                    <div class="experience-marker logo-tile" aria-hidden="true">
+                      <img
+                        src={url(job.logo.src)}
+                        width={job.logo.width}
+                        height={job.logo.height}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div>
+                      <h3>{job.company}</h3>
+                      <p class="experience-location">{job.location}</p>
+                    </div>
+                  </div>
+                  <p class="experience-period">{job.period}</p>
+                </div>
+
+                <ul class="role-list">
+                  {job.roles.map((role) => (
+                    <li>
+                      <span class="role-title">{role.title}</span>
+                      {role.dates !== job.period && <span class="role-dates">{role.dates}</span>}
+                    </li>
+                  ))}
+                </ul>
+
+                <p class="experience-note">{job.note}</p>
+                <ul class="tag-list" aria-label={`${job.company} focus areas`}>
+                  {job.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="credentials-grid">
+        <article class="credential-card">
+          <h3>Education</h3>
+          <div class="edu-item">
+            <span class="edu-logo logo-tile" aria-hidden="true">
+              <img
+                src={url(education.current.logo.src)}
+                width={education.current.logo.width}
+                height={education.current.logo.height}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <div class="edu-body">
+              <p class="edu-dates">{education.current.dates}</p>
+              <h4>{education.current.degree}</h4>
+              <p>{education.current.institution}</p>
+            </div>
+          </div>
+          <div class="edu-item">
+            <span class="edu-logo logo-tile" aria-hidden="true">
+              <img
+                src={url(education.undergrad.logo.src)}
+                width={education.undergrad.logo.width}
+                height={education.undergrad.logo.height}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <div class="edu-body">
+              <p class="edu-dates">{education.undergrad.dates}</p>
+              <h4>{education.undergrad.degree}</h4>
+              <p>
+                {education.undergrad.institution} · {education.undergrad.score}
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="credential-card">
+          <h3>Recognition &amp; certifications</h3>
+          <ul class="plain-list">
+            {recognition.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <ul class="plain-list plain-list-muted">
+            {certifications.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section writing-section" id="blog" aria-labelledby="blog-title">
+    <div class="shell">
+      <SectionHeading
+        id="blog-title"
+        kicker="04 / Blog"
+        title="Some things I've written down."
+        intro="Occasional posts on local AI, experiments, and what I learn by building."
+      />
+
+      <div class="writing-layout">
+        {
+          articles.map((article) => (
+            <article class="writing-card">
+              <div class="writing-meta">
+                <span class="writing-category">{article.category}</span>
+                <span>{article.date}</span>
+                <span>{article.source}</span>
+              </div>
+              <h3>
+                <a href={article.href} target="_blank" rel="noopener noreferrer">
+                  {article.title}
+                </a>
+              </h3>
+              <p>{article.description}</p>
+              <div class="writing-actions">
+                <a class="text-link" href={article.href} target="_blank" rel="noopener noreferrer">
+                  Read the post
+                  <Icon name="arrow-up-right" size={16} />
+                </a>
+                <a class="text-link text-link-muted" href={blogTechUrl} target="_blank" rel="noopener noreferrer">
+                  More tech posts
+                  <Icon name="arrow-up-right" size={16} />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

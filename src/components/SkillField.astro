@@ -1,0 +1,173 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { skillGroups } from '../data/site';
+
+const fallbackClusters = [
+  {
+    cx: 106,
+    cy: 92,
+    colorVar: '--field-c1',
+    points: [
+      [58, 58],
+      [156, 48],
+      [78, 134],
+      [146, 130],
+      [96, 38],
+      [172, 90],
+      [46, 92],
+    ],
+  },
+  {
+    cx: 292,
+    cy: 84,
+    colorVar: '--field-c2',
+    points: [
+      [244, 50],
+      [344, 42],
+      [264, 128],
+      [338, 124],
+      [300, 34],
+      [364, 88],
+      [238, 92],
+    ],
+  },
+  {
+    cx: 112,
+    cy: 218,
+    colorVar: '--field-c3',
+    points: [
+      [60, 184],
+      [160, 178],
+      [82, 262],
+      [152, 258],
+      [100, 164],
+      [176, 218],
+      [50, 222],
+    ],
+  },
+  {
+    cx: 296,
+    cy: 222,
+    colorVar: '--field-c4',
+    points: [
+      [244, 186],
+      [344, 180],
+      [264, 268],
+      [340, 262],
+      [304, 168],
+      [370, 224],
+      [238, 226],
+    ],
+  },
+];
+
+const hubLinks = fallbackClusters.map((cluster, index) => {
+  const next = fallbackClusters[(index + 1) % fallbackClusters.length] ?? cluster;
+  return { x1: cluster.cx, y1: cluster.cy, x2: next.cx, y2: next.cy };
+});
+---
+
+<section class="section skills-section" id="skills" aria-labelledby="skills-title">
+  <div class="shell">
+    <div class="skills-layout">
+      <div class="skills-copy">
+        <SectionHeading
+          id="skills-title"
+          kicker="02 / Skills & focus"
+          title="What I work with."
+          intro="Tools change fast. The job is still to understand the system, find the risky edges, and leave evidence behind."
+        />
+
+        <div class="skill-groups">
+          {
+            skillGroups.map((group) => (
+              <article class:list={['skill-group', `skill-${group.color}`]}>
+                <div class="skill-group-head">
+                  <span class="cluster-dot" aria-hidden="true"></span>
+                  <h3>{group.title}</h3>
+                </div>
+                <p class="skill-summary">{group.summary}</p>
+                <ul class="skill-list">
+                  {group.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="skill-visual" data-skill-field aria-hidden="true">
+        <svg class="field-fallback" viewBox="0 0 400 310" preserveAspectRatio="xMidYMid slice">
+          <g class="field-links" fill="none">
+            {hubLinks.map((link) => (
+              <line x1={link.x1} y1={link.y1} x2={link.x2} y2={link.y2}></line>
+            ))}
+          </g>
+          {
+            fallbackClusters.map((cluster) => (
+              <g class="field-cluster" style={`--cluster-color: var(${cluster.colorVar})`}>
+                {cluster.points.map((point) => (
+                  <line class="field-spoke" x1={cluster.cx} y1={cluster.cy} x2={point[0]} y2={point[1]} />
+                ))}
+                {cluster.points.map((point) => (
+                  <circle class="field-point" cx={point[0]} cy={point[1]} r="2.2" />
+                ))}
+                <circle class="field-hub-halo" cx={cluster.cx} cy={cluster.cy} r="9" />
+                <circle class="field-hub" cx={cluster.cx} cy={cluster.cy} r="4.2" />
+              </g>
+            ))
+          }
+        </svg>
+
+        <canvas class="field-canvas" data-skill-canvas></canvas>
+
+        <div class="skill-visual-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          Skill clusters
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const target = document.querySelector<HTMLElement>('[data-skill-field]');
+
+  const boot = async () => {
+    if (!target || target.dataset.booted === '1') return;
+    target.dataset.booted = '1';
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (reduceMotion.matches || connection?.saveData) return;
+
+    try {
+      const { mountSkillField } = await import('../scripts/skill-field');
+      mountSkillField(target);
+    } catch (error) {
+      console.warn('Skill visual unavailable; keeping the static fallback.', error);
+    }
+  };
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+
+  if (target && !reduceMotion.matches && !connection?.saveData) {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            void boot();
+          }
+        },
+        { rootMargin: '300px' },
+      );
+      observer.observe(target);
+    } else {
+      void boot();
+    }
+  }
+</script>

@@ -1,0 +1,26 @@
+---
+import { approachSteps } from '../data/site';
+---
+
+<div class="workflow-panel">
+  <div class="workflow-head">
+    <p class="kicker kicker-dark">How I work</p>
+    <h3 id="approach-title">Use AI to go faster. Keep proof it works.</h3>
+    <p>
+      AI helps most in testing when it cuts the loop short without making the evidence fuzzy. This is
+      the loop I try to follow.
+    </p>
+  </div>
+
+  <ol class="workflow-steps">
+    {
+      approachSteps.map((step) => (
+        <li class="workflow-step">
+          <span class="workflow-index" aria-hidden="true">{step.index}</span>
+          <h4>{step.title}</h4>
+          <p>{step.description}</p>
+        </li>
+      ))
+    }
+  </ol>
+</div>

@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/site';
+import { url } from '../utils/url';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="footer-name" href={url('/')}>{profile.name}</a>
+        <p>{profile.focus}</p>
+        <p class="footer-tagline">{profile.tagline}</p>
+      </div>
+
+      <div class="footer-social">
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <Icon name="github" size={18} />
+        </a>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+          <Icon name="linkedin" size={17} />
+        </a>
+        <a href={`mailto:${profile.email}`} aria-label="Email Sarukrishna">
+          <Icon name="mail" size={18} />
+        </a>
+        <a href={profile.blog} target="_blank" rel="noopener noreferrer" aria-label="The Voice of SK blog">
+          <Icon name="globe" size={18} />
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} {profile.name}.</p>
+      <a class="footer-top-link" href="#main-content">Back to top</a>
+    </div>
+  </div>
+</footer>

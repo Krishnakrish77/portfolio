@@ -1,0 +1,339 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import AiMlMark from '../components/AiMlMark.astro';
+import { caseStudies } from '../data/site';
+import { url } from '../utils/url';
+
+const logos = Object.fromEntries(
+  caseStudies.filter((study) => study.logo).map((study) => [study.id, study.logo]),
+) as Record<string, { src: string; width: number; height: number }>;
+---
+
+<BaseLayout
+  title="Work - Sarukrishna Ayyamperumal"
+  description="Three paths in my journey: agentic quality at Workato, integration work at Esko, and applied AI/ML through my M.Tech and side projects."
+>
+  <section class="page-hero">
+    <div class="shell page-hero-inner work-hero-inner">
+      <p class="kicker">Selected work</p>
+      <h1>Selected work, <em>with context.</em></h1>
+      <p class="page-lead">
+        A plain-language look at three parts of my work: agentic quality at Workato, cloud and integration
+        platforms at Esko, and applied AI/ML through my M.Tech and side projects.
+      </p>
+      <nav class="page-jump" aria-label="Case studies">
+        <a href="#workato">01 Workato</a>
+        <a href="#esko">02 Esko</a>
+        <a href="#ai-ml">03 Applied AI / ML</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="shell case-studies">
+    <article class="case-study" id="workato">
+      <header class="case-header">
+        <div class="case-eyebrow">
+          <span class="case-index">01</span>
+          <span class="case-logo logo-tile" aria-hidden="true">
+            <img
+              src={url(logos.workato.src)}
+              width={logos.workato.width}
+              height={logos.workato.height}
+              alt=""
+              decoding="async"
+            />
+          </span>
+          <span class="visually-hidden">Workato</span>
+          <span class="case-label">Agentic quality · AI-assisted testing</span>
+        </div>
+        <h2>Testing a connected platform, with AI in the loop.</h2>
+        <p class="case-lead">
+          At Workato, I work across a monolith and several microservices. I use AI to speed up testing
+          and automation, and I led our move from a legacy test management tool to Allure TestOps.
+        </p>
+        <ul class="tag-list" aria-label="Focus areas">
+          <li>SDET</li>
+          <li>Agentic QA</li>
+          <li>Allure TestOps</li>
+          <li>Claude Code</li>
+          <li>Microservices</li>
+        </ul>
+      </header>
+
+      <div class="case-grid">
+        <div class="case-main">
+          <h3>What I do</h3>
+          <ul class="case-list">
+            <li>
+              <strong>Quality across a monolith and microservices.</strong> I'm responsible for quality
+              across multiple microservices and a monolith, from test planning and automation to release
+              confidence.
+            </li>
+            <li>
+              <strong>Using AI in my own workflow.</strong> I use AI-assisted workflows, including Claude
+              Code, to speed up test design, automation, and general engineering work. This includes skills,
+              MCPs and harness engineering to achieve the best testing accuracy.
+            </li>
+            <li>
+              <strong>Test management migration.</strong> I led the migration from a legacy test
+              management tool to Allure TestOps, and used AI to help with the migration.
+            </li>
+            <li>
+              <strong>Agentic tooling.</strong> I contribute to internal work around LLM APIs and Model
+              Context Protocol (MCP). I also help maintain the unofficial Python and TypeScript SDKs for 
+              the Genie Headless API as an open-source project.
+            </li>
+          </ul>
+
+          <h3>How I think about it</h3>
+          <p>
+            AI makes first drafts cheap, which moves the real work to judgment: what has to be
+            deterministic, what needs a human look, and what evidence actually proves a release is safe.
+            I try to build verification around those questions.
+          </p>
+        </div>
+
+        <aside class="case-aside" aria-label="Workato at a glance">
+          <h3>At a glance</h3>
+          <dl class="case-facts">
+            <div>
+              <dt>Role</dt>
+              <dd>Software Development Engineer in Test (SDET)</dd>
+            </div>
+            <div>
+              <dt>Period</dt>
+              <dd>Sep 2025 - Present</dd>
+            </div>
+            <div>
+              <dt>Base</dt>
+              <dd>Chennai, India</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Microservices&nbsp;· monolith&nbsp;· AI-assisted quality&nbsp;· Harness engineering</dd>
+            </div>
+          </dl>
+          <div class="case-aside-links">
+            <a class="text-link" href={url('/projects/')}>
+              Related project: genie-api-sdk
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <article class="case-study" id="esko">
+      <header class="case-header">
+        <div class="case-eyebrow">
+          <span class="case-index">02</span>
+          <span class="case-logo logo-tile" aria-hidden="true">
+            <img
+              src={url(logos.esko.src)}
+              width={logos.esko.width}
+              height={logos.esko.height}
+              alt=""
+              decoding="async"
+            />
+          </span>
+          <span class="visually-hidden">Esko</span>
+          <span class="case-label">Integration platforms · APIM · QA</span>
+        </div>
+        <h2>Four years connecting enterprise systems.</h2>
+        <p class="case-lead">
+          I joined Esko in QA on a cloud label and artwork management product, then moved into
+          R&amp;D on the integration platform powered by Workato. I built connectors, managed product backlog,
+          advised on integrations, and helped launch a new API management solution.
+        </p>
+        <ul class="tag-list" aria-label="Focus areas">
+          <li>Integration platform</li>
+          <li>APIM</li>
+          <li>Adobe AEM</li>
+          <li>Veeva Vault</li>
+          <li>Salsify</li>
+        </ul>
+      </header>
+
+      <div class="case-grid">
+        <div class="case-main">
+          <h3>What I worked on</h3>
+          <ul class="case-list">
+            <li>
+              <strong>Cloud QA - QA Engineer Trainee (Oct 2021 - Oct 2022).</strong> I tested a cloud
+              app for label and artwork management, along with its APIs. That meant manual testing plus
+              maintaining UI and API automation suites in Postman, SOAPUI, JMeter, and Zephyr Squad.
+            </li>
+            <li>
+              <strong>Integration R&amp;D - QA Engineer I (Oct 2022 - Mar 2025).</strong> I researched
+              and built an integration platform that connected Esko applications with other systems. I
+              wrote connectors against the APIs of Adobe AEM, Veeva Vault, and Salsify.
+            </li>
+            <li>
+              <strong>Product ownership and APIM - QA Engineer II (Apr 2025 - Sep 2025).</strong> I
+              managed the product backlog, worked as an integration consultant, and helped launch the new
+              API management (APIM) solution for customers.
+            </li>
+          </ul>
+
+          <h3>Why it matters</h3>
+          <p>
+            Integration work is rarely about the happy path. It's contracts, retries, identity, payload
+            shape, and what happens when one side is slow or wrong. Building and testing connectors
+            taught me more about reliability than any single feature did.
+          </p>
+
+        </div>
+
+        <aside class="case-aside" aria-label="Esko at a glance">
+          <h3>At a glance</h3>
+          <dl class="case-facts">
+            <div>
+              <dt>Roles</dt>
+              <dd>QA&nbsp;Engineer&nbsp;Trainee&nbsp;→ QA&nbsp;Engineer&nbsp;I&nbsp;→ QA&nbsp;Engineer&nbsp;II</dd>
+            </div>
+            <div>
+              <dt>Period</dt>
+              <dd>Oct 2021 - Sep 2025</dd>
+            </div>
+            <div>
+              <dt>Base</dt>
+              <dd>Bengaluru, India</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Cloud&nbsp;QA&nbsp;· integration&nbsp;platform&nbsp;· API&nbsp;management</dd>
+            </div>
+          </dl>
+          <div class="case-aside-links">
+            <a class="text-link" href={url('/projects/')}>
+              Browse projects
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-head">
+          <span class="callout-icon"><Icon name="sparkle" size={18} /></span>
+          <strong>Recognition</strong>
+        </div>
+        <p>
+          Finalist at Esko Innovation Days 2025 for the cloud architecture behind Nexus. Earlier
+          on, I was named Outstanding Employee of the Year (2024), received an Honorary Mention at
+          Innovation Days (2022), and was nominated for Rookie of the Year (2022).
+        </p>
+      </div>
+    </article>
+
+    <article class="case-study" id="ai-ml">
+      <header class="case-header">
+        <div class="case-eyebrow">
+          <span class="case-index">03</span>
+          <span class="case-logo logo-tile" aria-hidden="true">
+            <AiMlMark />
+          </span>
+          <span class="visually-hidden">Applied AI / ML</span>
+          <span class="case-label">M.Tech · LLM tooling · Local inference</span>
+        </div>
+        <h2>Learning machine learning by building things.</h2>
+        <p class="case-lead">
+          My M.Tech in AI &amp; Machine Learning at BITS Pilani runs alongside the things I build:
+          comparing classifiers with care around data leakage, writing SDKs for agentic APIs, and
+          getting local models running on a Raspberry Pi 5. Currently experimenting with SLMs.
+        </p>
+        <ul class="tag-list" aria-label="Focus areas">
+          <li>Python</li>
+          <li>scikit-learn</li>
+          <li>LLM APIs</li>
+          <li>Raspberry Pi 5</li>
+          <li>Model evaluation</li>
+          <li>PyTorch</li>
+          <li>LoRA</li>
+        </ul>
+      </header>
+
+      <div class="case-grid">
+        <div class="case-main">
+          <h3>What I've been building</h3>
+          <ul class="case-list">
+            <li>
+              <strong>M.Tech, AI &amp; Machine Learning - BITS Pilani (Jul 2026 - May 2028 expected).</strong>
+              I finished my first semester while working full-time. The coursework covers the math and
+              applied foundations behind modern AI systems.
+            </li>
+            <li>
+              <strong>Dry Bean Classifier.</strong> I compared five classifiers on 13,611 records with 16
+              numeric features and seven classes. I used a stratified, group-aware split so duplicate
+              rows could not leak between training and test sets. SVM led at 0.9405 macro F1 and 0.9298
+              accuracy, and Logistic Regression had the highest macro AUC (0.9949). I also built a
+              Streamlit app for predictions and model comparison.
+            </li>
+            <li>
+              <strong>Genie API SDK.</strong> I built Python and TypeScript SDKs around an agentic chat
+              API. They handle conversation management, streaming events, approvals, runtime-connection
+              authorization, and file uploads, and there is a server-side web-chat example. The SDKs are
+              unofficial and community-maintained.
+            </li>
+            <li>
+              <strong>Local inference.</strong> I ran local models on an 8 GB Raspberry Pi 5 and wrote up
+              the setup, limits, and lessons in
+              <a
+                class="inline-link"
+                href="https://voiceofsk.blogspot.com/2026/08/running-ai-models-on-raspberry-pi-5.html"
+                target="_blank"
+                rel="noopener noreferrer">Running AI Models on a Raspberry Pi 5 - Part 1</a
+              >.
+            </li>
+            <li>
+              <strong>Career Coach.</strong> A Chrome extension and dashboard for tracking job
+              applications, checking ATS readiness, tailoring applications, and preparing for interviews.
+            </li>
+          </ul>
+        </div>
+
+        <aside class="case-aside" aria-label="Applied AI / ML at a glance">
+          <h3>At a glance</h3>
+          <dl class="case-facts">
+            <div>
+              <dt>Role</dt>
+              <dd>M.Tech&nbsp;student&nbsp;· Builder</dd>
+            </div>
+            <div>
+              <dt>Study</dt>
+              <dd>BITS&nbsp;Pilani&nbsp;· Artificial Intelligence &amp; Machine Learning</dd>
+            </div>
+            <div>
+              <dt>Period</dt>
+              <dd>2026 - Present</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Applied&nbsp;ML&nbsp;· LLM&nbsp;tooling&nbsp;· edge&nbsp;inference</dd>
+            </div>
+          </dl>
+          <div class="case-aside-links">
+            <a class="text-link" href={url('/projects/')}>
+              See projects
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <a class="text-link" href={url('/blog/')}>
+              Read the blog
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="case-outro">
+        <h3>Why it connects</h3>
+        <p>
+          The thread through all of this is interfaces and verification. A model is still a component
+          with inputs, outputs, and failure modes, and my testing background helps me evaluate one
+          instead of just demoing it.
+        </p>
+      </div>
+    </article>
+  </div>
+</BaseLayout>
