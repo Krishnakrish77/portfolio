@@ -1,11 +1,16 @@
 # Sarukrishna Ayyamperumal - Portfolio
 
-<p>
+<p align="center">
   <a href="https://krishnakrish77.github.io/portfolio/"><img src="https://img.shields.io/badge/Live-krishnakrish77.github.io%2Fportfolio-0B63CE?style=flat-square&amp;logo=googlechrome&amp;logoColor=white" alt="Live site"></a>
+  &nbsp;&nbsp;
   <a href="https://astro.build/"><img src="https://img.shields.io/badge/Astro-7.5.2-FF5D01?style=flat-square&amp;logo=astro&amp;logoColor=white" alt="Astro 7.5.2"></a>
+  &nbsp;&nbsp;
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript 5.9"></a>
+  &nbsp;&nbsp;
   <a href="https://threejs.org/"><img src="https://img.shields.io/badge/Three.js-0.187-000000?style=flat-square&amp;logo=threedotjs&amp;logoColor=white" alt="Three.js 0.187"></a>
+  &nbsp;&nbsp;
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node-%3E%3D22.23.4-5FA04E?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js 22.23.4 or newer"></a>
+  &nbsp;&nbsp;
   <img src="https://img.shields.io/badge/GitHub%20Pages-live-222222?style=flat-square&amp;logo=githubpages&amp;logoColor=white" alt="Deployed on GitHub Pages">
 </p>
 
@@ -41,7 +46,7 @@ Also generated: `sitemap-index.xml`, `robots.txt`, `llms.txt`, and `site.webmani
 
 ## Selected projects
 
-<p>
+<p align="center">
   <a href="https://github.com/Krishnakrish77/genie-api-sdk">
     <img width="48%" src="https://github-readme-stats.vercel.app/api/pin/?username=Krishnakrish77&amp;repo=genie-api-sdk&amp;hide_border=true&amp;bg_color=0B1B33&amp;title_color=8AB4F8&amp;text_color=D7E1F2&amp;icon_color=7AA2F7" alt="genie-api-sdk repository card">
   </a>
