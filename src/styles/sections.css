@@ -648,6 +648,7 @@ html[data-theme='dark'] .hero-core.is-warm {
 .work-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
   gap: var(--card-gap);
 }
 
@@ -655,6 +656,7 @@ html[data-theme='dark'] .hero-core.is-warm {
   position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   padding: clamp(18px, 1.8vw, 22px);
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -774,11 +776,11 @@ html[data-theme='dark'] .hero-core.is-warm {
 }
 
 .work-card .tag-list {
-  margin-bottom: 12px;
+  margin-bottom: 0;
 }
 
 .work-link {
-  margin-top: auto;
+  margin-top: 14px;
 }
 
 /* Workflow panel --------------------------------------------------------- */
@@ -1312,6 +1314,334 @@ html[data-theme='dark'] .field-point {
   margin-bottom: 12px;
   font-size: 1.05rem;
   letter-spacing: -0.01em;
+}
+
+.certification-card {
+  grid-column: 1 / -1;
+  padding-top: clamp(22px, 2.2vw, 28px);
+  padding-bottom: clamp(18px, 2.2vw, 26px);
+  background:
+    radial-gradient(ellipse 46% 90% at 92% -10%, color-mix(in srgb, #6366f1 14%, transparent), transparent 65%),
+    radial-gradient(ellipse 36% 70% at 100% 100%, color-mix(in srgb, var(--aqua) 10%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--accent-soft) 46%, var(--surface)));
+}
+
+.certification-card::before {
+  background: linear-gradient(90deg, var(--accent), var(--aqua) 48%, #6366f1);
+}
+
+.certification-card h3 {
+  margin-bottom: 0;
+  font-size: 1.15rem;
+}
+
+.cert-network {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  width: min(460px, 60%);
+  height: auto;
+  color: var(--accent);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.cert-node-pulse {
+  animation: cert-node-pulse 5.6s ease-in-out infinite;
+}
+
+.cert-node-pulse:nth-of-type(5) {
+  animation-delay: 2.1s;
+}
+
+@keyframes cert-node-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.cert-wall-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 16px;
+}
+
+.cert-wall-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.cert-wall-meta {
+  margin: 0;
+  padding: 4px 9px;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-soft) 42%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.cert-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  grid-auto-rows: 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cert-card {
+  --cert-accent: var(--accent);
+  --cert-accent-soft: var(--accent-soft);
+}
+
+.cert-card[data-issuer='workato'] {
+  --cert-accent: #0b63d6;
+  --cert-accent-soft: rgba(11, 99, 214, 0.13);
+}
+
+.cert-card[data-issuer='esko'] {
+  --cert-accent: #9a5f12;
+  --cert-accent-soft: rgba(154, 95, 18, 0.13);
+}
+
+.cert-card[data-issuer='veracode'] {
+  --cert-accent: #0e7490;
+  --cert-accent-soft: rgba(14, 116, 144, 0.13);
+}
+
+.cert-card[data-issuer='udemy'] {
+  --cert-accent: #6d28d9;
+  --cert-accent-soft: rgba(109, 40, 217, 0.13);
+}
+
+.cert-card[data-issuer='linkedin'] {
+  --cert-accent: #0a66c2;
+  --cert-accent-soft: rgba(10, 102, 194, 0.13);
+}
+
+.cert-card[data-issuer='coursera'] {
+  --cert-accent: #0056d2;
+  --cert-accent-soft: rgba(0, 86, 210, 0.13);
+}
+
+.cert-card[data-issuer='apollo'] {
+  --cert-accent: #311c87;
+  --cert-accent-soft: rgba(49, 28, 135, 0.12);
+}
+
+.cert-card[data-issuer='oreilly'] {
+  --cert-accent: #b91c1c;
+  --cert-accent-soft: rgba(185, 28, 28, 0.12);
+}
+
+html[data-theme='dark'] .cert-card[data-issuer='workato'] {
+  --cert-accent: #7cc4ff;
+  --cert-accent-soft: rgba(124, 196, 255, 0.14);
+}
+
+html[data-theme='dark'] .cert-card[data-issuer='esko'] {
+  --cert-accent: #f5bc6b;
+  --cert-accent-soft: rgba(245, 188, 107, 0.14);
+}
+
+html[data-theme='dark'] .cert-card[data-issuer='veracode'] {
+  --cert-accent: #67e8f9;
+  --cert-accent-soft: rgba(103, 232, 249, 0.14);
+}
+
+html[data-theme='dark'] .cert-card[data-issuer='udemy'] {
+  --cert-accent: #c4b5fd;
+  --cert-accent-soft: rgba(196, 181, 253, 0.14);
+}
+
+html[data-theme='dark'] .cert-card[data-issuer='linkedin'] {
+  --cert-accent: #93c5fd;
+  --cert-accent-soft: rgba(147, 197, 253, 0.14);
+}
+
+html[data-theme='dark'] .cert-card[data-issuer='coursera'] {
+  --cert-accent: #8ab4ff;
+  --cert-accent-soft: rgba(138, 180, 255, 0.14);
+}
+
+html[data-theme='dark'] .cert-card[data-issuer='apollo'] {
+  --cert-accent: #b4b0ff;
+  --cert-accent-soft: rgba(180, 176, 255, 0.14);
+}
+
+html[data-theme='dark'] .cert-card[data-issuer='oreilly'] {
+  --cert-accent: #fca5a5;
+  --cert-accent-soft: rgba(252, 165, 165, 0.14);
+}
+
+.cert-card {
+  display: flex;
+  min-width: 0;
+}
+
+.cert-card-inner {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-height: 122px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cert-card-inner::before {
+  content: '';
+  position: absolute;
+  inset: -50% -70%;
+  z-index: 0;
+  background: linear-gradient(105deg, transparent 42%, color-mix(in srgb, var(--cert-accent) 18%, transparent) 50%, transparent 58%);
+  transform: translateX(-65%);
+  transition: transform 0.7s var(--ease);
+  pointer-events: none;
+}
+
+.cert-card-inner > * {
+  position: relative;
+  z-index: 1;
+}
+
+a.cert-card-inner:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--cert-accent) 48%, var(--line));
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--cert-accent) 15%, transparent);
+}
+
+a.cert-card-inner:hover::before {
+  transform: translateX(120%);
+}
+
+a.cert-card-inner:active {
+  transform: translateY(-1px);
+}
+
+.cert-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.cert-logo {
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.cert-issuer {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.cert-name {
+  flex: 1;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.34;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.cert-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.cert-kind {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cert-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cert-accent);
+}
+
+.cert-action svg {
+  transition: transform 0.25s var(--ease);
+}
+
+a.cert-card-inner:hover .cert-action svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 600px) {
+  .cert-grid {
+    gap: 10px;
+  }
+
+  .cert-card-inner {
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .cert-wall-meta {
+    font-size: 0.56rem;
+  }
 }
 
 .edu-item {

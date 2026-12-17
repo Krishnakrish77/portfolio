@@ -127,7 +127,7 @@ node -v
 │   ├── favicon.svg
 │   ├── og-cover.svg / og-cover.png
 │   ├── apple-touch-icon.png
-│   └── logos/                      # Workato, Esko, BITS Pilani, CEG marks
+│   └── logos/                      # Employer, institution, and credential-issuer marks
 ├── src/
 │   ├── components/                 # Header, Hero, sections, footer, layout, icons
 │   ├── data/site.ts                # All editable content and metadata

@@ -226,13 +226,162 @@ export const recognition = [
   'Finalist, South Zone Print Olympiad 2020 · Winner, Paper Presentation, Imprint 2020',
 ];
 
-export const certifications = [
-  'Workato Automation Pro I, II & III · Enterprise Automation · Marketing Process Automation',
-  'Esko Naveen to Nipun (N2N) Advanced Developer Certification - S2 cloud solution',
-  'Veracode Security Labs Champion Level 1 · Level 2',
-  'Selenium in Java: Simple Test Automation Framework (Udemy)',
-  'Machine Learning with Python (LinkedIn)',
-  'SQL for Beginners - MySQL (Udemy) · Agile Project Management (Udemy)',
+export const certificationLogos = {
+  workato: { src: '/logos/workato-icon.png', width: 32, height: 32 },
+  esko: { src: '/logos/esko-icon.png', width: 48, height: 48 },
+  veracode: { src: '/logos/veracode.png', width: 180, height: 180 },
+  udemy: { src: '/logos/udemy.svg', width: 24, height: 24 },
+  linkedin: { src: '/logos/linkedin.svg', width: 24, height: 24 },
+  coursera: { src: '/logos/coursera.svg', width: 24, height: 24 },
+  apollo: { src: '/logos/apollo.svg', width: 24, height: 24 },
+  oreilly: { src: '/logos/oreilly.png', width: 48, height: 48 },
+} as const;
+
+export type CertificationIssuer = keyof typeof certificationLogos;
+
+export type Certification = {
+  name: string;
+  issuer: string;
+  issuerKey: CertificationIssuer;
+  kind: string;
+  linkLabel?: string;
+  url?: string;
+};
+
+export const certifications: Certification[] = [
+  {
+    name: 'Automation Pro I',
+    issuer: 'Workato',
+    issuerKey: 'workato',
+    kind: 'Certification',
+  },
+  {
+    name: 'Automation Pro II',
+    issuer: 'Workato',
+    issuerKey: 'workato',
+    kind: 'Certification',
+  },
+  {
+    name: 'Automation Pro III',
+    issuer: 'Workato',
+    issuerKey: 'workato',
+    kind: 'Certification',
+  },
+  {
+    name: 'Enterprise Automation',
+    issuer: 'Workato',
+    issuerKey: 'workato',
+    kind: 'Certification',
+  },
+  {
+    name: 'Marketing Process Automation',
+    issuer: 'Workato',
+    issuerKey: 'workato',
+    kind: 'Certification',
+  },
+  {
+    name: 'Naveen to Nipun (N2N) Advanced Developer Certification - S2 cloud solution',
+    issuer: 'Esko',
+    issuerKey: 'esko',
+    kind: 'Certification',
+  },
+  {
+    name: 'Security Labs Champion Level 1',
+    issuer: 'Veracode',
+    issuerKey: 'veracode',
+    kind: 'Badge',
+    url: 'https://securitylabs.veracode.com/certificate/decf4b3dc2',
+  },
+  {
+    name: 'Security Labs Champion Level 2',
+    issuer: 'Veracode',
+    issuerKey: 'veracode',
+    kind: 'Badge',
+    url: 'https://securitylabs.veracode.com/certificate/9998335a30',
+  },
+  {
+    name: 'Selenium in Java: Simple Test Automation Framework',
+    issuer: 'Udemy',
+    issuerKey: 'udemy',
+    kind: 'Course certificate',
+    url: 'https://www.udemy.com/certificate/UC-25a88241-19c7-4b9a-92a2-3fabe45e333a/',
+  },
+  {
+    name: 'Machine Learning with Python: Foundations',
+    issuer: 'LinkedIn Learning',
+    issuerKey: 'linkedin',
+    kind: 'Course certificate',
+    url: 'https://www.linkedin.com/learning/certificates/80176cea04be4ad4ddd11997ddb0f295bc141b073dc603eabefea91e498a28ba',
+  },
+  {
+    name: 'SQL for Beginners - MySQL',
+    issuer: 'Udemy',
+    issuerKey: 'udemy',
+    kind: 'Course certificate',
+    url: 'https://www.udemy.com/certificate/UC-71ec8056-0a5f-442f-b2c1-53128b39073c/',
+  },
+  {
+    name: 'Agile Project Management',
+    issuer: 'Udemy',
+    issuerKey: 'udemy',
+    kind: 'Course certificate',
+    url: 'https://www.udemy.com/certificate/UC-3ae98dab-1b9c-4174-9d9d-c8f434846885/',
+  },
+  {
+    name: 'Introduction to Software Testing',
+    issuer: 'Coursera',
+    issuerKey: 'coursera',
+    kind: 'Course certificate',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/WW97BF9LAAC4',
+  },
+  {
+    name: 'Programming for Everybody (Getting Started with Python)',
+    issuer: 'Coursera',
+    issuerKey: 'coursera',
+    kind: 'Course certificate',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/V47CKLYZBFXR',
+  },
+  {
+    name: 'Machine Learning with Python: Logistic Regression',
+    issuer: 'LinkedIn Learning',
+    issuerKey: 'linkedin',
+    kind: 'Course certificate',
+    linkLabel: 'View course',
+    url: 'https://www.linkedin.com/learning/machine-learning-with-python-logistic-regression',
+  },
+  {
+    name: 'Workflow Apps',
+    issuer: 'Workato Academy',
+    issuerKey: 'workato',
+    kind: 'Course certificate',
+  },
+  {
+    name: 'Graph Developer - Associate',
+    issuer: 'Apollo GraphQL',
+    issuerKey: 'apollo',
+    kind: 'Certification',
+    url: 'https://www.apollographql.com/tutorials/certifications/64376442-05d1-4c18-9c98-45c508d6036f',
+  },
+  {
+    name: 'AI Apps with SLMs',
+    issuer: "O'Reilly Media",
+    issuerKey: 'oreilly',
+    kind: 'Badge',
+    url: 'https://www.credly.com/badges/4f378570-43dc-4fb2-b388-87b2081ae4b8/linked_in_profile',
+  },
+  {
+    name: 'Workato Agentic AI Basics',
+    issuer: 'Workato Academy',
+    issuerKey: 'workato',
+    kind: 'Course certificate',
+  },
+  {
+    name: 'OWASP Top 10 Web Application Security for Absolute Beginners',
+    issuer: 'Udemy',
+    issuerKey: 'udemy',
+    kind: 'Course certificate',
+    url: 'https://www.udemy.com/certificate/UC-8ccf95e9-f26e-4240-a69f-134cc891ef1d/',
+  },
 ];
 
 export type ProjectFact = {
