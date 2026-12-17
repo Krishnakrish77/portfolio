@@ -20,7 +20,7 @@ export const GET: APIRoute = ({ site }) => {
     '## Pages',
     '',
     `- [Home](${absolute('/')}): Overview, selected work, skills, experience, and contact.`,
-    `- [Selected work](${absolute('/work/')}): Workato, Esko, and applied AI/ML case studies.`,
+    `- [Selected work](${absolute('/work/')}): Workato, Esko, and applied AI/ML stories.`,
     `- [Projects](${absolute('/projects/')}): Genie API SDK, Dry Bean Classifier, TeleDirect7Bot, Career Coach, MovieR, Teams Overlay Hider, Mutefy, and AR Business Card.`,
     `- [Blog](${absolute('/blog/')}): Notes on local AI and things I learned by building.`,
     '',

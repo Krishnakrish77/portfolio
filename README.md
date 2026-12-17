@@ -37,7 +37,7 @@ Built with Astro as a static, HTML-first site. Content and navigation work witho
 | Route | Contents |
 | --- | --- |
 | `/` | Introduction, at-a-glance summary, selected work, working approach, skills, experience, education, recognition, certifications, and contact section |
-| `/work/` | Three detailed case studies: Workato, Esko, and Applied AI / ML |
+| `/work/` | Three detailed work stories: Workato, Esko, and Applied AI / ML |
 | `/projects/` | Selected open-source and applied projects |
 | `/blog/` | Technical writing, including the Raspberry Pi 5 local AI series |
 | `/404.html` | Custom not-found page |
@@ -82,7 +82,7 @@ The site makes no client-side LLM or API calls and requires no API keys.
 - **Accessibility** - semantic landmarks, a skip link, visible focus states, keyboard-accessible navigation, a motion pause control, and a theme toggle that is hidden without JavaScript.
 - **Theme support** - follows `prefers-color-scheme` on first visit and persists an explicit user choice in `localStorage` under `theme`.
 - **Motion and performance** - `prefers-reduced-motion` and `navigator.connection.saveData` skip Three.js. Scenes pause offscreen or when the page is hidden and cap rendering at 1.5x device pixel ratio.
-- **Single content source** - profile, case studies, projects, experience, articles, and metadata live in `src/data/site.ts`.
+- **Single content source** - profile, work stories, projects, experience, articles, and metadata live in `src/data/site.ts`.
 - **Base-path aware URLs** - internal links, assets, canonical URLs, sitemap entries, robots, llms.txt, and the web manifest flow through helpers in `src/utils/url.ts` and the Astro `site` / `base` configuration.
 
 ## Architecture at a glance
@@ -141,7 +141,7 @@ node -v
 
 ## Editing content
 
-1. Edit `src/data/site.ts` for profile details, SEO metadata, proof points, case studies, approach steps, skills, experience, education, recognition, certifications, projects, and articles.
+1. Edit `src/data/site.ts` for profile details, SEO metadata, proof points, work stories, approach steps, skills, experience, education, recognition, certifications, projects, and articles.
 2. Use `url()` from `src/utils/url.ts` for internal links and asset paths so the deployment base path stays consistent.
 3. Replace organisation logos in `public/logos/` and update their intrinsic dimensions in `src/data/site.ts`.
 4. Update `caption`/metadata and page copy in `src/pages/` when adding a new route or section.
