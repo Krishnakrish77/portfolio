@@ -250,16 +250,18 @@ export type Certification = {
 
 export const certifications: Certification[] = [
   {
-    name: 'Automation Pro I',
+    name: 'Foundations Level 1',
     issuer: 'Workato',
     issuerKey: 'workato',
     kind: 'Certification',
+    url: 'https://www.credential.net/5e1bb805-ced4-478d-af26-d9763861e9f6',
   },
   {
-    name: 'Automation Pro II',
+    name: 'Foundations Level 2',
     issuer: 'Workato',
     issuerKey: 'workato',
     kind: 'Certification',
+    url: 'https://www.credential.net/0719a0b8-f148-445c-a5a4-a5d3db9ab3cb',
   },
   {
     name: 'Automation Pro III',
