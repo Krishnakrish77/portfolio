@@ -350,10 +350,11 @@ export const certifications: Certification[] = [
     url: 'https://www.linkedin.com/learning/machine-learning-with-python-logistic-regression',
   },
   {
-    name: 'Workflow Apps',
-    issuer: 'Workato Academy',
-    issuerKey: 'workato',
+    name: 'PyTorch Essential Training: Deep Learning',
+    issuer: 'LinkedIn Learning',
+    issuerKey: 'linkedin',
     kind: 'Course certificate',
+    url: 'https://www.linkedin.com/learning/certificates/6435dc3f9849b02b9e048136b924a5bf85cb4a7c9a5b3cb368cabb45c20bc982',
   },
   {
     name: 'Graph Developer - Associate',
