@@ -464,7 +464,7 @@ export const projects: Project[] = [
     tags: ['Python', 'LightGBM', 'zxing-cpp', 'Streamlit', 'Model calibration'],
     repo: 'https://github.com/Krishnakrish77/printsight',
     demo: 'https://printsight.streamlit.app/',
-    note: 'Readability is a proxy assessment, not an ISO/IEC compliance grade.',
+    note: 'The bar code readability is more of a proxy assessment, not an ISO/IEC compliance grade.',
     year: '2026',
   },
   {
