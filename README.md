@@ -55,6 +55,7 @@ Also generated: `sitemap-index.xml`, `robots.txt`, `llms.txt`, and `site.webmani
   </a>
 </p>
 
+- **[PrintSight](https://github.com/Krishnakrish77/printsight)** - ML pipeline and Streamlit app that predicts barcode readability from image, lighting, and decoder features, with proxy labels from reference decoding and perturbation tests.
 - **[TeleDirect7Bot](https://github.com/Krishnakrish77/TeleDirect7Bot)** - Python service and React web app built around a Telegram channel, with TMDB-enriched search, HLS streaming, watch progress, watchlists, admin tools, and optional library-grounded AI picks.
 - **[Career Coach](https://github.com/Krishnakrish77/career-coach)** - Chrome extension and dashboard for saving roles, finding openings, checking resume ATS readiness, tailoring applications, and organizing interview preparation.
 - **[MovieR](https://github.com/Krishnakrish77/movier)** - Cross-platform Expo app for discovering movies and TV series, managing watchlists, and sharing favorites and chat with friends through Firebase-backed accounts and groups.

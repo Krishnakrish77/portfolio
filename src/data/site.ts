@@ -444,6 +444,30 @@ export const projects: Project[] = [
     year: '2026',
   },
   {
+    name: 'PrintSight',
+    tagline: 'Predicting barcode readability from image, lighting, and decoder features.',
+    description:
+      'An end-to-end ML pipeline that generates synthetic barcodes, ingests external barcode datasets, and derives proxy readability labels from reference decoding and a deterministic perturbation panel. It trains a calibrated classifier and ships a Streamlit app that compares decoder and model verdicts across simulated lighting conditions.',
+    cardTitle: 'Model card',
+    facts: [
+      {
+        label: 'Labels',
+        value: 'Proxy readable, fragile, or unreadable from zxing-cpp decoding and a 10-variant perturbation panel',
+      },
+      { label: 'Splits', value: 'Grouped by physical symbol and stratified by label and source' },
+      { label: 'Model', value: 'LightGBM binary classifier with isotonic calibration and threshold selection' },
+      {
+        label: 'Lighting',
+        value: 'Glare, low light, oblique, and red 660 nm conditions simulated for training and diagnostics',
+      },
+    ],
+    tags: ['Python', 'LightGBM', 'zxing-cpp', 'Streamlit', 'Model calibration'],
+    repo: 'https://github.com/Krishnakrish77/printsight',
+    demo: 'https://printsight.streamlit.app/',
+    note: 'Readability is a proxy assessment, not an ISO/IEC compliance grade.',
+    year: '2026',
+  },
+  {
     name: 'TeleDirect7Bot',
     tagline: 'A media library that lives in Telegram, with streaming and AI picks.',
     description:
