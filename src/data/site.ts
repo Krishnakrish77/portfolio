@@ -407,7 +407,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: 'genie-api-sdk',
+    name: 'Genie Headless API SDK',
     tagline: 'Python and TypeScript SDKs for an agentic chat API.',
     description: 'Open source SDKs for the Workato Genie Headless API.',
     cardTitle: 'SDK facts',
@@ -424,7 +424,7 @@ export const projects: Project[] = [
     year: '2026',
   },
   {
-    name: 'dry-bean-classifier',
+    name: 'Dry bean classifier',
     tagline: 'Comparing five classifiers on 13,611 dry-bean samples.',
     description:
       'An end-to-end ML workflow over 16 numeric features and seven classes, with a Streamlit app for predictions and model comparison.',
