@@ -472,6 +472,13 @@ export const projects: Project[] = [
     tagline: 'A media library that lives in Telegram, with streaming and AI picks.',
     description:
       'I built a Python service and React web app around a Telegram channel. It has TMDB-enriched search, HLS streaming, watch progress, watchlists, admin tools, and optional library-grounded AI picks. It runs with MongoDB.',
+    cardTitle: 'Feature highlights',
+    facts: [
+      { label: 'Search', value: 'TMDB-enriched search across movies, series, and anime' },
+      { label: 'Streaming', value: 'HLS playback with watch progress and watchlists' },
+      { label: 'Admin', value: 'Admin tools for managing the channel library' },
+      { label: 'AI picks', value: 'AI recommendations and spoiler free chatbot' },
+    ],
     tags: ['Python', 'React', 'Telegram', 'MongoDB', 'AI picks'],
     repo: 'https://github.com/Krishnakrish77/TeleDirect7Bot',
     demo: 'https://olympic-lorianne-kksoftsolutions-87c05347.koyeb.app/',
