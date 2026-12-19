@@ -1,8 +1,6 @@
 # Sarukrishna Ayyamperumal - Portfolio
 
 <p align="center">
-  <a href="https://krishnakrish77.github.io/portfolio/"><img src="https://img.shields.io/badge/Live-krishnakrish77.github.io%2Fportfolio-0B63CE?style=flat-square&amp;logo=googlechrome&amp;logoColor=white" alt="Live site"></a>
-  &nbsp;&nbsp;
   <a href="https://astro.build/"><img src="https://img.shields.io/badge/Astro-7.5.2-FF5D01?style=flat-square&amp;logo=astro&amp;logoColor=white" alt="Astro 7.5.2"></a>
   &nbsp;&nbsp;
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript 5.9"></a>
