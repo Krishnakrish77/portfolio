@@ -70,7 +70,7 @@ export const caseStudies: CaseStudy[] = [
     label: 'Integration platforms · APIM · QA',
     title: 'Four years wiring enterprise systems together.',
     summary:
-      'I started at Esko in QA on a cloud label and artwork management product, then moved into R&D on an integration platform. I built connectors for products like Adobe AEM, Veeva Vault, and Salsify, managed product backlog, advised on integrations, and helped launch a new API management solution.',
+      'I started at Esko in QA on a SaaS label and artwork management product, then moved into R&D on an integration platform powered by Workato. I built connectors for products like Adobe AEM, Veeva Vault, and Salsify, managed product backlog, advised on integrations, and helped launch a new API management solution.',
     outcome: 'Finalist at Esko Innovation Days 2025 for the cloud architecture behind Nexus.',
     tags: ['Integration platform', 'APIM', 'Workato', 'Connector SDK', 'APIs'],
   },
@@ -198,7 +198,7 @@ export const experience = [
       { title: 'QA Engineer I', dates: 'Oct 2022 - Mar 2025' },
       { title: 'QA Engineer Trainee', dates: 'Oct 2021 - Oct 2022' },
     ],
-    note: 'Four years that started in cloud QA and ended in integration R&D, product ownership, and API management. I built connectors for Adobe AEM, Veeva Vault, and Salsify, helped launch a new APIM solution, and was a finalist at Esko Innovation Days 2025 for the cloud architecture behind Nexus.',
+    note: 'Four years that started in QA and ended in integration R&D, product ownership, and API management. I built connectors for Adobe AEM, Veeva Vault, and Salsify, helped launch a new APIM solution, and was a finalist at Esko Innovation Days 2025 for the cloud architecture behind Nexus.',
     tags: ['Integration platform', 'APIM', 'Enterprise connectors', 'QA'],
   },
 ];

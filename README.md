@@ -14,8 +14,6 @@
   <img src="https://img.shields.io/badge/GitHub%20Pages-live-222222?style=flat-square&amp;logo=githubpages&amp;logoColor=white" alt="Deployed on GitHub Pages">
 </p>
 
-**Live site:** https://krishnakrish77.github.io/portfolio/
-
 Personal portfolio of Sarukrishna Ayyamperumal, a Software Development Engineer in Test (SDET) at Workato and an M.Tech Artificial Intelligence & Machine Learning student at BITS Pilani. The site brings together work across agentic quality, enterprise integration, and applied machine learning, along with projects, technical writing, and experience.
 
 Built with Astro as a static, HTML-first site. Content and navigation work without JavaScript; WebGL visuals are optional enhancements with inline SVG fallbacks.
@@ -29,7 +27,7 @@ Built with Astro as a static, HTML-first site. Content and navigation work witho
 ## About
 
 - **Workato** - SDET (Sep 2025 - Present). Quality across a monolith and several microservices, AI-assisted test design and automation, migration from a legacy test management tool to Allure TestOps, and contributions to agentic tooling around the Genie Headless API and MCP.
-- **Esko** - QA Engineer Trainee to QA Engineer II (Oct 2021 - Sep 2025). Cloud QA, integration platform R&D, connectors for Adobe AEM, Veeva Vault, and Salsify, product ownership, and the launch of a new API management solution. Finalist at Esko Innovation Days 2025 for the cloud architecture behind Nexus.
+- **Esko** - QA Engineer Trainee to QA Engineer II (Oct 2021 - Sep 2025). QA, integration platform R&D, connectors for Adobe AEM, Veeva Vault, and Salsify, product ownership, and the launch of a new API management solution. Finalist at Esko Innovation Days 2025 for the cloud architecture behind Nexus.
 - **Education** - M.Tech, Artificial Intelligence & Machine Learning, BITS Pilani (expected 2028); B.E., Printing Technology, College of Engineering, Guindy (2017 - 2021).
 
 ## What is in the site
