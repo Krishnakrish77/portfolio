@@ -60,7 +60,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       'I work across a monolith and several microservices, and I use AI to speed up test design and automation. I also led our move from a legacy test management tool to Allure TestOps, and I help maintain an unofficial community SDK for the Genie Headless API.',
     outcome: 'I use AI to accelerate testing, boring and repetitive work',
-    tags: ['SDET', 'Agentic QA', 'Allure TestOps', 'Claude Code', 'Microservices'],
+    tags: ['SDET', 'Agentic QA', 'Allure TestOps', 'Claude Code', 'Harness Engineering', 'Microservices'],
   },
   {
     id: 'esko',
@@ -72,7 +72,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       'I started at Esko in QA on a SaaS label and artwork management product, then moved into R&D on an integration platform powered by Workato. I built connectors for products like Adobe AEM, Veeva Vault, and Salsify, managed product backlog, advised on integrations, and helped launch a new API management solution.',
     outcome: 'Finalist at Esko Innovation Days 2025 for the cloud architecture behind Nexus.',
-    tags: ['Integration platform', 'APIM', 'Workato', 'Connector SDK', 'APIs'],
+    tags: ['Integration platform', 'APIM', 'Workato', 'Esko WebCenter', 'Adobe CC', 'Connector SDK', 'APIs'],
   },
   {
     id: 'ai-ml',
@@ -83,7 +83,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "I'm working through my M.Tech in AI & Machine Learning at BITS Pilani while building alongside it: comparing classifiers with care around data leakage, writing SDKs for agentic APIs, and running local models on a Raspberry Pi 5.",
     outcome: 'Mostly tabular ML, LLM tooling, and local inference. Currently experimenting with SLMs',
-    tags: ['Python', 'scikit-learn', 'LLM APIs', 'Raspberry Pi 5', 'Model evaluation', 'PyTorch', 'LoRA'],
+    tags: ['Python', 'scikit-learn', 'LLM APIs', 'Transformers', 'CNN', 'Raspberry Pi 5', 'Model evaluation', 'PyTorch', 'LoRA'],
   },
 ];
 
@@ -165,7 +165,7 @@ export const skillGroups: SkillGroup[] = [
       'Adobe AEM',
       'Veeva Vault',
       'Salsify',
-      'Nexus integration platform',
+      'Workato',
       'API management (APIM)',
       'Backlog & integration consulting',
     ],
@@ -174,7 +174,7 @@ export const skillGroups: SkillGroup[] = [
     title: 'Languages & Tools',
     color: 'c4',
     summary: 'Tools I use most days.',
-    items: ['Python', 'TypeScript & JavaScript', 'SQL', 'Git', 'Docker', 'Jira', 'Postman', 'SOAPUI'],
+    items: ['Python', 'TypeScript & JavaScript', 'Git', 'Docker', 'Jira', 'Postman', 'SOAPUI'],
   },
 ];
 
@@ -186,7 +186,7 @@ export const experience = [
     period: 'Sep 2025 - Present',
     roles: [{ title: 'Software Development Engineer in Test (SDET)', dates: 'Sep 2025 - Present' }],
     note: "I look after quality across a monolith and several microservices. I use AI, including Claude Code, to speed up testing and automation, and I led the move from a legacy test management tool to Allure TestOps. I also contribute to agentic tooling around the Genie Headless API and MCP.",
-    tags: ['AI-assisted testing', 'Allure TestOps', 'Agentic tooling', 'Microservices'],
+    tags: ['AI-assisted testing', 'Allure TestOps', 'Agentic tooling', 'Microservices', 'Harness engineering'],
   },
   {
     company: 'Esko',
@@ -199,7 +199,7 @@ export const experience = [
       { title: 'QA Engineer Trainee', dates: 'Oct 2021 - Oct 2022' },
     ],
     note: 'Four years that started in QA and ended in integration R&D, product ownership, and API management. I built connectors for Adobe AEM, Veeva Vault, and Salsify, helped launch a new APIM solution, and was a finalist at Esko Innovation Days 2025 for the cloud architecture behind Nexus.',
-    tags: ['Integration platform', 'APIM', 'Enterprise connectors', 'QA'],
+    tags: ['Workato', 'APIM', 'Enterprise connectors', 'QA', 'Esko Products', 'Adobe CC'],
   },
 ];
 
@@ -476,6 +476,9 @@ export const projects: Project[] = [
     facts: [
       { label: 'Search', value: 'TMDB-enriched search across movies, series, and anime' },
       { label: 'Streaming', value: 'HLS playback with watch progress and watchlists' },
+      { label: 'Photos', value: 'Private photo repository support' },
+      { label: 'Live TV', value: 'Support for live IPTV' },
+      { label: 'Books', value: 'Personal book catalog and ships an ebook reader' },
       { label: 'Admin', value: 'Admin tools for managing the channel library' },
       { label: 'AI picks', value: 'AI recommendations and spoiler free chatbot' },
     ],
