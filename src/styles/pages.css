@@ -38,6 +38,8 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  padding-inline: 0.03em 0.14em;
+  margin-inline: -0.03em -0.14em;
 }
 
 .page-lead {
@@ -648,6 +650,15 @@
     grid-template-columns: 1fr;
   }
 
+  .eval-body {
+    grid-template-columns: 1fr;
+  }
+
+  .eval-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .skill-visual {
     position: relative;
     top: auto;
@@ -839,6 +850,14 @@ html:not(.js) .theme-toggle {
 }
 
 @media (max-width: 760px) {
+  .eval-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eval-judge {
+    grid-template-columns: 1fr;
+  }
+
   .writing-card {
     display: block;
     padding: 20px;
@@ -1034,9 +1053,44 @@ html:not(.js) .theme-toggle {
   }
 
   .workflow-panel,
-  .contact-panel {
+  .contact-panel,
+  .eval-lab {
     padding: 18px 16px;
     border-radius: 22px;
+  }
+
+  .eval-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .eval-tab {
+    padding: 10px 11px;
+  }
+
+  .eval-attempts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eval-trace {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eval-trace-node::after {
+    display: none;
+  }
+
+  .eval-rubric-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 10px;
+  }
+
+  .eval-rubric-verdict {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .eval-rubric-detail {
+    grid-column: 1 / -1;
   }
 
   .workflow-steps {

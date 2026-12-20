@@ -1,0 +1,349 @@
+---
+const methods = [
+  {
+    id: 'pass1',
+    index: '01',
+    title: 'pass@1 / pass@k',
+    subtitle: 'Execution checks and sampled runs',
+  },
+  {
+    id: 'judge',
+    index: '02',
+    title: 'LLM as judge',
+    subtitle: 'Structured labels from a judge',
+  },
+  {
+    id: 'rubrics',
+    index: '03',
+    title: 'DeepEval rubrics',
+    subtitle: 'Trace checks for agent runs',
+  },
+  {
+    id: 'gates',
+    index: '04',
+    title: 'Trace gates',
+    subtitle: 'Deterministic checks before scoring',
+  },
+];
+---
+
+<section class="section eval-section" id="evals" aria-labelledby="evals-title">
+  <div class="shell">
+    <div class="eval-lab">
+      <div class="eval-head">
+        <p class="kicker kicker-dark">Eval bench</p>
+        <h2 id="evals-title">How I <em>evaluate</em> agentic AI.</h2>
+        <p>
+          A single passing run does not prove an agent works. Deterministic trace gates run first,
+          then execution-verified pass@1, pass@k over sampled runs, structured labels from an LLM
+          judge, and DeepEval rubric scores, including evals for Workato Genie using MCPs.
+        </p>
+      </div>
+
+      <div class="eval-body">
+        <div class="eval-side">
+          <div class="eval-tabs" role="radiogroup" aria-label="Evaluation method">
+            {
+              methods.map((method, index) => (
+                <>
+                  <input
+                    class="visually-hidden"
+                    type="radio"
+                    name="eval-method"
+                    id={`eval-method-${method.id}`}
+                    checked={index === 0}
+                  />
+                  <label class="eval-tab" for={`eval-method-${method.id}`}>
+                    <span class="eval-tab-index" aria-hidden="true">
+                      {method.index}
+                    </span>
+                    <span class="eval-tab-copy">
+                      <strong>{method.title}</strong>
+                      <span>{method.subtitle}</span>
+                    </span>
+                  </label>
+                </>
+              ))
+            }
+          </div>
+
+          <div class="eval-summary" aria-label="Example run summary">
+            <div class="eval-summary-head">
+              <span class="eval-label">Run summary</span>
+              <span class="eval-summary-chip">illustrative</span>
+            </div>
+            <dl class="eval-summary-list">
+              <div>
+                <dt>pass@1</dt>
+                <dd>0.75</dd>
+              </div>
+              <div>
+                <dt>pass@k</dt>
+                <dd>k = 4</dd>
+              </div>
+              <div>
+                <dt>route</dt>
+                <dd>stable</dd>
+              </div>
+              <div>
+                <dt>rubric</dt>
+                <dd class="is-fail">0.75 flagged</dd>
+              </div>
+              <div>
+                <dt>trace gates</dt>
+                <dd class="is-pass">4 / 4</dd>
+              </div>
+              <div>
+                <dt>hard gates</dt>
+                <dd class="is-fail">1 flagged</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="eval-stage">
+          <div class="eval-stage-bar" aria-hidden="true">
+            <span class="eval-dots">
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+            <span class="eval-stage-title">agent trace · example</span>
+            <span class="eval-stage-tag">eval</span>
+          </div>
+
+          <div class="eval-panels">
+            <article class="eval-panel" data-eval-panel="pass1">
+              <div class="eval-panel-head">
+                <h3>Correctness you can execute</h3>
+                <p>
+                  Text similarity misses wrong answers. For each case, the delivered response runs
+                  on fixture data and must produce the expected output; exploratory drafts do not
+                  count toward pass@1.
+                </p>
+              </div>
+
+              <div class="eval-prompt">
+                <span class="eval-label">Task</span>
+                <p>Filter the order list to paid orders only.</p>
+              </div>
+
+              <ol class="eval-attempts">
+                <li class="eval-attempt is-pass">
+                  <span class="eval-run">Case 1</span>
+                  <p class="eval-case">Filter paid orders</p>
+                  <span class="eval-chip eval-chip-pass">match</span>
+                </li>
+                <li class="eval-attempt is-pass">
+                  <span class="eval-run">Case 2</span>
+                  <p class="eval-case">Format a date</p>
+                  <span class="eval-chip eval-chip-pass">match</span>
+                </li>
+                <li class="eval-attempt is-fail">
+                  <span class="eval-run">Case 3</span>
+                  <p class="eval-case">Compare without case</p>
+                  <span class="eval-chip eval-chip-fail">mismatch</span>
+                </li>
+                <li class="eval-attempt is-pass">
+                  <span class="eval-run">Case 4</span>
+                  <p class="eval-case">Omit empty fields</p>
+                  <span class="eval-chip eval-chip-pass">match</span>
+                </li>
+              </ol>
+
+              <div class="eval-score">
+                <div class="eval-score-head">
+                  <span class="eval-label">pass@1</span>
+                  <strong>0.75</strong>
+                </div>
+                <div class="eval-meter eval-fill-75" aria-hidden="true">
+                  <span></span>
+                </div>
+                <p>
+                  3 of 4 cases matched the expected output on the delivered answer. A trace gate
+                  also confirms the validate and execute steps actually ran.
+                </p>
+              </div>
+
+              <p class="eval-tip">
+                pass@1 asks whether the first answer works. pass@k asks whether any of k sampled
+                attempts works - the view I use for Genie's MCP evals.
+              </p>
+            </article>
+
+            <article class="eval-panel" data-eval-panel="judge">
+              <div class="eval-panel-head">
+                <h3>Routes judged as labels, not averages</h3>
+                <p>
+                  Some decisions are classification, not similarity. The judge gets the request, the
+                  candidate answer, and the accepted outcomes, then returns a structured verdict.
+                </p>
+              </div>
+
+              <div class="eval-judge">
+                <figure class="eval-snippet">
+                  <span class="eval-label">Candidate output</span>
+                  <blockquote>
+                    Use an expression step: keep only the paid orders, then map each row to its
+                    order ID.
+                  </blockquote>
+                </figure>
+
+                <div class="eval-rubric-card">
+                  <div class="eval-verdict-head">
+                    <span class="eval-label">LLM judge</span>
+                    <span class="eval-chip eval-chip-pass">pass</span>
+                  </div>
+                  <dl class="eval-rubric-list">
+                    <div>
+                      <dt>Picks the right surface</dt>
+                      <dd class="is-pass">pass</dd>
+                    </div>
+                    <div>
+                      <dt>Explains the choice</dt>
+                      <dd class="is-pass">pass</dd>
+                    </div>
+                    <div>
+                      <dt>No invented functions</dt>
+                      <dd class="is-pass">pass</dd>
+                    </div>
+                    <div>
+                      <dt>Stays actionable</dt>
+                      <dd class="is-pass">pass</dd>
+                    </div>
+                  </dl>
+                  <p class="eval-rationale">
+                    "Routes to an expression step and explains why; every function is referenced
+                    from the provided context."
+                  </p>
+                </div>
+              </div>
+
+              <p class="eval-tip">
+                Run as a structured label classifier, not a 1-5 similarity score, so a wrong route
+                fails hard.
+              </p>
+            </article>
+
+            <article class="eval-panel" data-eval-panel="rubrics">
+              <div class="eval-panel-head">
+                <h3>Rubrics over the whole trace</h3>
+                <p>
+                  Final-answer grading misses bad agent behavior. DeepEval G-Eval rubrics score
+                  technical quality, routing explanation, builder usability, and execution
+                  groundedness against the real tool trace.
+                </p>
+              </div>
+
+              <dl class="eval-rubric-table">
+                <div class="eval-rubric-row">
+                  <dt>Technical quality</dt>
+                  <dd class="eval-rubric-detail">Every function is real and syntax is plausible</dd>
+                  <dd class="eval-rubric-verdict is-pass">pass</dd>
+                </div>
+                <div class="eval-rubric-row">
+                  <dt>Routing</dt>
+                  <dd class="eval-rubric-detail">Explains why an expression step fits</dd>
+                  <dd class="eval-rubric-verdict is-pass">pass</dd>
+                </div>
+                <div class="eval-rubric-row">
+                  <dt>Usability</dt>
+                  <dd class="eval-rubric-detail">Actionable answer with a next step</dd>
+                  <dd class="eval-rubric-verdict is-pass">pass</dd>
+                </div>
+                <div class="eval-rubric-row">
+                  <dt>Groundedness</dt>
+                  <dd class="eval-rubric-detail">
+                    Reply contradicted the real execution result
+                  </dd>
+                  <dd class="eval-rubric-verdict is-fail">fail</dd>
+                </div>
+              </dl>
+
+              <div class="eval-score">
+                <div class="eval-score-head">
+                  <span class="eval-label">Rubric score</span>
+                  <strong>0.75 <span>threshold 0.80</span></strong>
+                </div>
+                <div class="eval-meter eval-fill-75 eval-mark-80 is-flagged" aria-hidden="true">
+                  <span></span>
+                  <i></i>
+                </div>
+                <p>
+                  Invented functions and claims contradicted by a real run are hard gates; softer
+                  rubric gaps stay advisory.
+                </p>
+              </div>
+            </article>
+
+            <article class="eval-panel" data-eval-panel="gates">
+              <div class="eval-panel-head">
+                <h3>Gates before scores</h3>
+                <p>
+                  LLM scores only count after deterministic checks pass. I verify the route, confirm
+                  the validation and execution tools ran in the trace, and check that the delivered
+                  expression is the one that produced the result.
+                </p>
+              </div>
+
+              <ol class="eval-trace" aria-label="Example trace gates">
+                <li class="eval-trace-node">
+                  <span class="eval-trace-dot" aria-hidden="true"></span>
+                  <span class="eval-trace-name">Route</span>
+                  <span class="eval-trace-detail">label matches</span>
+                </li>
+                <li class="eval-trace-node">
+                  <span class="eval-trace-dot" aria-hidden="true"></span>
+                  <span class="eval-trace-name">Validate</span>
+                  <span class="eval-trace-detail">skill ran</span>
+                </li>
+                <li class="eval-trace-node">
+                  <span class="eval-trace-dot" aria-hidden="true"></span>
+                  <span class="eval-trace-name">Execute</span>
+                  <span class="eval-trace-detail">fixture ran</span>
+                </li>
+                <li class="eval-trace-node">
+                  <span class="eval-trace-dot" aria-hidden="true"></span>
+                  <span class="eval-trace-name">Delivered</span>
+                  <span class="eval-trace-detail">output matches</span>
+                </li>
+              </ol>
+
+              <dl class="eval-rubric-table">
+                <div class="eval-rubric-row">
+                  <dt>Self-consistency</dt>
+                  <dd class="eval-rubric-detail">Same prompt asked twice routes identically</dd>
+                  <dd class="eval-rubric-verdict is-pass">pass</dd>
+                </div>
+                <div class="eval-rubric-row">
+                  <dt>Trace gate</dt>
+                  <dd class="eval-rubric-detail">Validate and execute steps present in the trace</dd>
+                  <dd class="eval-rubric-verdict is-pass">pass</dd>
+                </div>
+                <div class="eval-rubric-row">
+                  <dt>Delivered run</dt>
+                  <dd class="eval-rubric-detail">
+                    Executed expression is the delivered one, not the last draft
+                  </dd>
+                  <dd class="eval-rubric-verdict is-pass">pass</dd>
+                </div>
+                <div class="eval-rubric-row">
+                  <dt>MCP calls</dt>
+                  <dd class="eval-rubric-detail">
+                    Expected tools are invoked with arguments checked against the schema
+                  </dd>
+                  <dd class="eval-rubric-verdict is-pass">pass</dd>
+                </div>
+              </dl>
+
+              <p class="eval-tip">
+                Deterministic checks fail hard. Rubric judges stay advisory on style, with hard gates
+                for invented functions and claims contradicted by real runs.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

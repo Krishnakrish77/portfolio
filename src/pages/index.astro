@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import WorkflowLoop from '../components/WorkflowLoop.astro';
 import SkillField from '../components/SkillField.astro';
+import EvalBench from '../components/EvalBench.astro';
 import ContactCta from '../components/ContactCta.astro';
 import AiMlMark from '../components/AiMlMark.astro';
 import Icon from '../components/Icon.astro';
@@ -12,7 +13,6 @@ import {
   blogTechUrl,
   caseStudies,
   certifications,
-  certificationLogos,
   education,
   experience,
   proofPoints,
@@ -22,9 +22,6 @@ import { url } from '../utils/url';
 
 const linkedCertifications = certifications.filter((cert) => cert.url).length;
 const issuerCount = new Set(certifications.map((cert) => cert.issuer)).size;
-const orderedCertifications = [...certifications].sort(
-  (a, b) => a.issuer.localeCompare(b.issuer) || a.name.localeCompare(b.name),
-);
 ---
 
 <BaseLayout>
@@ -111,6 +108,8 @@ const orderedCertifications = [...certifications].sort(
   </section>
 
   <SkillField />
+
+  <EvalBench />
 
   <section class="section experience-section" id="experience" aria-labelledby="experience-title">
     <div class="shell">
@@ -217,93 +216,15 @@ const orderedCertifications = [...certifications].sort(
           </ul>
         </article>
 
-        <article class="credential-card certification-card" aria-labelledby="certifications-title">
-          <svg class="cert-network" viewBox="0 0 460 240" aria-hidden="true" focusable="false">
-            <g fill="none" stroke="currentColor" stroke-width="1">
-              <path d="M24 62 108 34 176 96 268 48 342 112 430 76" />
-              <path d="M24 62 92 148 176 96 230 188 342 112 398 184" />
-              <path d="M108 34 92 148 28 192 230 188 268 48 176 96" />
-              <path d="M176 96 342 112M268 48 342 112M108 34 268 48M92 148 176 96" />
-            </g>
-            <g fill="currentColor">
-              <circle cx="24" cy="62" r="2.6" />
-              <circle class="cert-node-pulse" cx="108" cy="34" r="3.4" />
-              <circle cx="176" cy="96" r="2.8" />
-              <circle cx="268" cy="48" r="2.6" />
-              <circle class="cert-node-pulse" cx="342" cy="112" r="3.6" />
-              <circle cx="430" cy="76" r="2.4" />
-              <circle cx="92" cy="148" r="2.8" />
-              <circle cx="230" cy="188" r="2.6" />
-              <circle cx="398" cy="184" r="2.4" />
-              <circle cx="28" cy="192" r="2.4" />
-            </g>
-          </svg>
-
-          <div class="cert-wall-head">
-            <div>
-              <p class="cert-wall-kicker">
-                <Icon name="sparkle" size={13} />
-                Credentials
-              </p>
-              <h3 id="certifications-title">Certifications &amp; badges</h3>
-            </div>
-            <p class="cert-wall-meta">
-              {certifications.length} credentials · {issuerCount} issuers · {linkedCertifications} linked
-            </p>
-          </div>
-
-          <ul class="cert-grid" aria-label="Certifications and badges">
-            {
-              orderedCertifications.map((cert) => (
-                <li class="cert-card" data-issuer={cert.issuerKey}>
-                  {cert.url ? (
-                    <a class="cert-card-inner" href={cert.url} target="_blank" rel="noopener noreferrer">
-                      <div class="cert-top">
-                        <span class="cert-logo logo-tile" aria-hidden="true">
-                          <img
-                            src={url(certificationLogos[cert.issuerKey].src)}
-                            width={certificationLogos[cert.issuerKey].width}
-                            height={certificationLogos[cert.issuerKey].height}
-                            alt=""
-                            decoding="async"
-                          />
-                        </span>
-                        <span class="cert-issuer">{cert.issuer}</span>
-                      </div>
-                      <h4 class="cert-name">{cert.name}</h4>
-                      <div class="cert-foot">
-                        <span class="cert-kind">{cert.kind}</span>
-                        <span class="cert-action">
-                          {cert.linkLabel ?? 'Verify'}
-                          <Icon name="arrow-up-right" size={13} />
-                        </span>
-                      </div>
-                    </a>
-                  ) : (
-                    <div class="cert-card-inner">
-                      <div class="cert-top">
-                        <span class="cert-logo logo-tile" aria-hidden="true">
-                          <img
-                            src={url(certificationLogos[cert.issuerKey].src)}
-                            width={certificationLogos[cert.issuerKey].width}
-                            height={certificationLogos[cert.issuerKey].height}
-                            alt=""
-                            decoding="async"
-                          />
-                        </span>
-                        <span class="cert-issuer">{cert.issuer}</span>
-                      </div>
-                      <h4 class="cert-name">{cert.name}</h4>
-                      <div class="cert-foot">
-                        <span class="cert-kind">{cert.kind}</span>
-                      </div>
-                    </div>
-                  )}
-                </li>
-              ))
-            }
-          </ul>
-        </article>
+      </div>
+      <div class="credentials-more">
+        <p class="credentials-more-meta">
+          {certifications.length} credentials · {issuerCount} issuers · {linkedCertifications} linked
+        </p>
+        <a class="text-link" href={url('/certifications/')}>
+          Browse certifications &amp; badges
+          <Icon name="arrow-right" size={16} />
+        </a>
       </div>
     </div>
   </section>

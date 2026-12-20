@@ -32,9 +32,10 @@ Built with Astro as a static, HTML-first site. Content and navigation work witho
 
 | Route | Contents |
 | --- | --- |
-| `/` | Introduction, at-a-glance summary, selected work, working approach, skills, experience, education, recognition, certifications, and contact section |
+| `/` | Introduction, at-a-glance summary, selected work, working approach, skills, AI evaluation bench, experience, education, recognition, and contact section |
 | `/work/` | Three detailed work stories: Workato, Esko, and Applied AI / ML |
 | `/projects/` | Selected open-source and applied projects |
+| `/certifications/` | Certifications and badges grouped by issuer, with public verification links |
 | `/blog/` | Technical writing, including the Raspberry Pi 5 local AI series |
 | `/404.html` | Custom not-found page |
 
