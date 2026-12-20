@@ -36,7 +36,7 @@ const methods = [
         <p>
           A single passing run does not prove an agent works. Deterministic trace gates run first,
           then execution-verified pass@1, pass@k over sampled runs, structured labels from an LLM
-          judge, and DeepEval rubric scores, including evals for Workato Genie using MCPs.
+          judge, and DeepEval rubric scores, including evals for agents.
         </p>
       </div>
 
@@ -118,8 +118,7 @@ const methods = [
                 <h3>Correctness you can execute</h3>
                 <p>
                   Text similarity misses wrong answers. For each case, the delivered response runs
-                  on fixture data and must produce the expected output; exploratory drafts do not
-                  count toward pass@1.
+                  on fixture data and must produce the expected output.
                 </p>
               </div>
 
@@ -167,7 +166,7 @@ const methods = [
 
               <p class="eval-tip">
                 pass@1 asks whether the first answer works. pass@k asks whether any of k sampled
-                attempts works - the view I use for Genie's MCP evals.
+                attempts works.
               </p>
             </article>
 
