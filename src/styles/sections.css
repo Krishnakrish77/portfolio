@@ -1800,7 +1800,7 @@ a.cert-card-inner:hover .cert-action svg {
   border-radius: 22px;
   background: color-mix(in srgb, var(--accent-soft) 34%, var(--surface));
   box-shadow: var(--shadow-sm);
-  margin-top: 6px;
+  margin-top: 12px;
 }
 
 .writing-note h3 {
